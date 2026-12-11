@@ -28,8 +28,8 @@ kernel `5.4.289-qgki-32192773-abG990B2XXSKIZH2` (Qualcomm SM8350 / QGKI), Androi
 
 | File | SHA-256 |
 | --- | --- |
-| `cve-2026-43499-app.so` | `aef677cf0f137cea057dc2656fc7b58d95021193fe678ededd7d51ae48d9a468` |
-| `cve-2026-43499-root` | `cac4535ce895c19e08c9fd92e41aabb09083cbcb6d86608e2a0d870fc36b4c8a` |
+| `cve-2026-43499-app.so` | `4459ce52dc67f8efbbf06f3f050f5780c2b8fc019513eee95fd01e089266c13c` |
+| `cve-2026-43499-root` | `f5ddb13bbf6793b0c29436c9ebb48042db88cf2f767804e982e488a1da9902e1` |
 
 `cve-2026-43499-app.so` is built from this tree
 (`make TARGET=r9q2-G990B2XXSKIZH2 API=35`, Android NDK r27c).
