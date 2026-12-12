@@ -28,7 +28,7 @@ kernel `5.4.289-qgki-32192773-abG990B2XXSKIZH2` (Qualcomm SM8350 / QGKI), Androi
 
 | File | SHA-256 |
 | --- | --- |
-| `cve-2026-43499-app.so` | `4459ce52dc67f8efbbf06f3f050f5780c2b8fc019513eee95fd01e089266c13c` |
+| `cve-2026-43499-app.so` | `3b0a7e128d5e865e21d8fb0b2e937d694cfa9d080b3b18ac40c397d9fe0b2a63` |
 | `cve-2026-43499-root` | `f5ddb13bbf6793b0c29436c9ebb48042db88cf2f767804e982e488a1da9902e1` |
 
 `cve-2026-43499-app.so` is built from this tree
