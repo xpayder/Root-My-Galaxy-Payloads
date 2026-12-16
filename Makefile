@@ -74,6 +74,26 @@ APP_RELEASE_OPT := -O2
 APP_RELEASE_LINK_FLAGS := -Wl,--gc-sections -Wl,--icf=all -s
 endif
 
+# Hardware-proven Samsung 5.4 port (PR#425 LIZH2) adapted for G990B2XXSKIZH2.
+# Uses frozen port/ source set with exact compiler stack geometry.
+# Tracefs-based KASLR leak (requires Shizuku/shell context).
+ifeq ($(TARGET),r9q2-G990B2XXSKIZH2-port)
+API := 30
+ROOT_HELPER_API := 35
+R9Q2_PORT := src/targets/r9q2-G990B2XXSKIZH2-port/port
+PRELOAD_SRCS := \
+  $(R9Q2_PORT)/main.c \
+  $(R9Q2_PORT)/util.c \
+  $(R9Q2_PORT)/slide.c \
+  $(R9Q2_PORT)/fops.c \
+  $(R9Q2_PORT)/pipe.c \
+  $(R9Q2_PORT)/root.c \
+  $(R9Q2_PORT)/preload.c \
+  $(R9Q2_PORT)/overlay_asm.S
+APP_PRELOAD_SRCS := $(PRELOAD_SRCS)
+ROOT_HELPER_CC := $(ANDROID_NDK_HOME)/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android$(ROOT_HELPER_API)-clang
+endif
+
 COMMON_CFLAGS := \
   -O2 -g0 -Wall -Wextra \
   -Wno-unused-parameter -Wno-sign-compare \
@@ -97,8 +117,10 @@ $(PRELOAD): $(PRELOAD_SRCS) $(TARGET_HEADER) src/offset.h src/common.h src/kerne
 	$(TARGET_CC) -fPIC $(COMMON_CFLAGS) $(PRELOAD_SRCS) \
 	  -shared -pthread -o $@
 
+ROOT_HELPER_CC ?= $(TARGET_CC)
+
 $(ROOT_HELPER): src/su_daemon.c | $(OUTDIR)
-	$(TARGET_CC) -fPIE -pie -O2 -g0 -Wall -Wextra $< -ldl -o $@
+	$(ROOT_HELPER_CC) -fPIE -pie -O2 -g0 -Wall -Wextra $< -ldl -o $@
 
 $(APP_PRELOAD): $(APP_PRELOAD_SRCS) $(TARGET_HEADER) src/offset.h src/common.h src/kernelsnitch/*.h | $(OUTDIR)
 	$(TARGET_CC) -DAPP_PAYLOAD=1 $(APP_TARGET_CFLAGS) -fPIC $(COMMON_CFLAGS) $(APP_PRELOAD_SRCS) \

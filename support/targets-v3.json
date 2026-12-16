@@ -450,6 +450,24 @@
         "size": 0,
         "sha256": "6f86765f405d985e132f6bb9eb43f4d2d34d171da490dc310e4ac880f69f0273"
       }
+    },
+    {
+      "payloadId": "r9q2-G990B2XXSKIZH2-port",
+      "displayName": "SM-G990B2 (Galaxy S21 FE 5G) G990B2XXSKIZH2 - Port from PR#425 LIZH2",
+      "kernel": "5.4.289-qgki-32192773-abG990B2XXSKIZH2",
+      "fingerprint": "samsung/r9q2xeea/r9q:16/BP2A.250605.031.A3/G990B2XXSKIZH2:user/release-keys",
+      "requiresShizuku": true,
+      "notes": "Hardware-proven port from ghostlock PR#425 (LIZH2). Tracefs KASLR leak. All offsets verified against KIZH2 vmlinux.nm - binary-identical to LIZH2. Requires Shizuku for tracefs access.",
+      "exploit": {
+        "sha256": "19e326471a7d8984953ef425263219f9cdf2bde605c0883ee539341268d242bf",
+        "size": 135736,
+        "path": "artifacts/r9q2-G990B2XXSKIZH2-port/cve-2026-43499-app.so"
+      },
+      "kernelsu": {
+        "sha256": "6f86765f405d985e132f6bb9eb43f4d2d34d171da490dc310e4ac880f69f0273",
+        "size": 27872,
+        "path": "artifacts/r9q2-G990B2XXSKIZH2-port/cve-2026-43499-root"
+      }
     }
   ]
 }
