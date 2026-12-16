@@ -23,7 +23,7 @@ static uint16_t slide_tracefs_get_event_id(void) {
   char path[128];
   snprintf(path, sizeof(path),
            SLIDE_TRACEFS_ROOT "/events/sched/sched_blocked_reason/id");
-  int fd = open(path, O_RDONLY | O_CLOEXEC);
+  int fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
   if (fd < 0) {
     pr_info("slide tracefs event id file unavailable errno=%d; using default %u\n",
             errno, (unsigned)SLIDE_TRACEFS_EVENT_ID);
@@ -142,17 +142,23 @@ static int slide_tracefs_leak_kernel_base(void) {
     char path[128];
     snprintf(path, sizeof(path),
              SLIDE_TRACEFS_ROOT "/per_cpu/cpu%d/trace_pipe_raw", cpu);
-    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    int fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
     if (fd < 0) {
       continue;
     }
-    unsigned char page[4096];
-    ssize_t got;
-    while ((got = read(fd, page, sizeof(page))) > 0) {
-      if (slide_tracefs_parse_page(page, (size_t)got, &candidate)) {
-        found = 1;
+    /* Retry with timeout: buffer might be empty at first */
+    for (int retry = 0; retry < 100 && !found; retry++) {
+      unsigned char page[4096];
+      ssize_t got = read(fd, page, sizeof(page));
+      if (got > 0) {
+        if (slide_tracefs_parse_page(page, (size_t)got, &candidate)) {
+          found = 1;
+          break;
+        }
+      } else if (got < 0 && errno != EAGAIN && errno != EWOULDBLOCK) {
         break;
       }
+      usleep(50000); /* 50ms retry interval */
     }
     close(fd);
   }

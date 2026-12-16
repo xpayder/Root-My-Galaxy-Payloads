@@ -442,8 +442,8 @@
       "requiresShizuku": true,
       "exploit": {
         "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2-port/cve-2026-43499-app.so",
-        "size": 135624,
-        "sha256": "68dd06bbf9d812d259318865ba18741d46e424397dc472c31216c121568afe28"
+        "size": 135672,
+        "sha256": "3e6abf1ab1317ccdbe9b7fdb6fb433b4e8eb5f4614f71ba9367b3413495d7242"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2-port/cve-2026-43499-root",
