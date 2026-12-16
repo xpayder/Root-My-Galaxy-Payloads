@@ -461,17 +461,17 @@ void put_fake_fops_table(unsigned char *p, size_t off) {
   put64(p, off + FOPS_OWNER_OFF, 0);
   put64(p, off + FOPS_LLSEEK_OFF,
         fake_w0 + FAKE_WAITER_PI_TREE_ENTRY_OFF);
-  put64(p, off + FOPS_READ_OFF, text_addr(CONFIGFS_READ_FILE_CFI));
-  put64(p, off + FOPS_WRITE_OFF, text_addr(CONFIGFS_WRITE_BIN_FILE_CFI));
+  put64(p, off + FOPS_READ_OFF, text_addr(CONFIGFS_READ_FILE));
+  put64(p, off + FOPS_WRITE_OFF, text_addr(CONFIGFS_WRITE_BIN_FILE));
   put64(p, off + FOPS_READ_ITER_OFF, 0);
   put64(p, off + FOPS_WRITE_ITER_OFF, 0);
-  put64(p, off + FOPS_IOCTL_OFF, text_addr(ASHMEM_IOCTL_CFI));
-  put64(p, off + FOPS_COMPAT_IOCTL_OFF, text_addr(ASHMEM_COMPAT_IOCTL_CFI));
-  put64(p, off + FOPS_MMAP_OFF, text_addr(ASHMEM_MMAP_CFI));
-  put64(p, off + FOPS_OPEN_OFF, text_addr(ASHMEM_OPEN_CFI));
-  put64(p, off + FOPS_RELEASE_OFF, text_addr(ASHMEM_RELEASE_CFI));
-  put64(p, off + FOPS_SPLICE_READ_OFF, text_addr(COPY_SPLICE_READ_CFI));
-  put64(p, off + FOPS_SHOW_FDINFO_OFF, text_addr(ASHMEM_SHOW_FDINFO_CFI));
+  put64(p, off + FOPS_IOCTL_OFF, text_addr(ASHMEM_IOCTL));
+  put64(p, off + FOPS_COMPAT_IOCTL_OFF, text_addr(ASHMEM_COMPAT_IOCTL));
+  put64(p, off + FOPS_MMAP_OFF, text_addr(ASHMEM_MMAP));
+  put64(p, off + FOPS_OPEN_OFF, text_addr(ASHMEM_OPEN));
+  put64(p, off + FOPS_RELEASE_OFF, text_addr(ASHMEM_RELEASE));
+  put64(p, off + FOPS_SPLICE_READ_OFF, text_addr(COPY_SPLICE_READ));
+  put64(p, off + FOPS_SHOW_FDINFO_OFF, text_addr(ASHMEM_SHOW_FDINFO));
 }
 
 int try_put_blob_no_zeros(int fd, const unsigned char *blob, size_t len) {

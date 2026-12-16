@@ -85,8 +85,8 @@
 #define DIRECT_MAP_END 0xffffffc000000000ULL
 #define VMEMMAP_START 0xfffffffeffe00000ULL
 
-#define ASHMEM_MISC_FOPS_OFF 0x02c729d8ULL
-#define ASHMEM_FOPS_OFF 0x023f37a0ULL
+#define ASHMEM_MISC_FOPS_OFF 0x02c729c8ULL  /* verified from vmlinux.nm: ashmem_misc = ffffffc012cf29c8 */
+#define ASHMEM_FOPS_OFF 0x023f3c60ULL      /* verified from vmlinux.nm: ashmem_fops = ffffffc012473c60 */
 #define ASHMEM_IOCTL_OFF 0x00159e18ULL
 #define ASHMEM_COMPAT_IOCTL_OFF 0x0015a738ULL
 #define ASHMEM_MMAP_OFF 0x0015a78cULL
