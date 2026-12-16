@@ -12,11 +12,13 @@
       ],
       "exploit": {
         "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2/cve-2026-43499-app.so",
-        "size": 135888
+        "size": 135872,
+        "sha256": "08a4880e041577f2ae100821b99235334b7fdda2aa66a2302ed383b0d497b1c5"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2/android13-5.4_kernelsu-G990B2XXSKIZH2-kdp.ko",
-        "size": 4544480
+        "size": 4544480,
+        "sha256": "6f86765f405d985e132f6bb9eb43f4d2d34d171da490dc310e4ac880f69f0273"
       }
     },
     {
@@ -440,11 +442,13 @@
       "requiresFreshP0Session": true,
       "exploit": {
         "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2/cve-2026-43499-app.so",
-        "size": 135888
+        "size": 135872,
+        "sha256": "08a4880e041577f2ae100821b99235334b7fdda2aa66a2302ed383b0d497b1c5"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/kernelsu/ksud-r9q2-G990B2XXSKIZH2-kdp",
-        "size": 0
+        "size": 0,
+        "sha256": "6f86765f405d985e132f6bb9eb43f4d2d34d171da490dc310e4ac880f69f0273"
       }
     }
   ]

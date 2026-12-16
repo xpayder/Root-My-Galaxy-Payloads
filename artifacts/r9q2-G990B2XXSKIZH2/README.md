@@ -28,11 +28,11 @@ kernel `5.4.289-qgki-32192773-abG990B2XXSKIZH2` (Qualcomm SM8350 / QGKI), Androi
 
 | File | SHA-256 |
 | --- | --- |
-| `cve-2026-43499-app.so` | `77e206661e389ce0c26f20b2b9f0648977b8837840d83eb81f2e6004653d7f14` |
-| `cve-2026-43499-root` | `f5ddb13bbf6793b0c29436c9ebb48042db88cf2f767804e982e488a1da9902e1` |
+| `cve-2026-43499-app.so` | `08a4880e041577f2ae100821b99235334b7fdda2aa66a2302ed383b0d497b1c5` |
+| `cve-2026-43499-root` | `6f86765f405d985e132f6bb9eb43f4d2d34d171da490dc310e4ac880f69f0273` |
 
 `cve-2026-43499-app.so` is built from this tree
-(`make TARGET=r9q2-G990B2XXSKIZH2 API=35`, Android NDK r27c).
+(`make TARGET=r9q2-G990B2XXSKIZH2 API=35`, Android NDK r27b).
 
 **KernelSU module** (`android13-5.4_kernelsu-G990B2XXSKIZH2-kdp.ko`) is pending —
 requires Samsung opensource tree for SM-G990B / r9q, kernel 5.4.289 QGKI.
