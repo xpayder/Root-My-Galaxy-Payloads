@@ -120,9 +120,9 @@
 // These symbols are still required for compilation of slide.c.
 // The tracefs path will fail gracefully at open() and fall through
 // to the configfs-only oracle (P0_ORACLE_GATE_SLOT / P0_ORACLE_PROBE_SLOT).
-#define SLIDE_TRACEFS_EVENT_ID 109
+#define SLIDE_TRACEFS_EVENT_ID 73
 // worker_thread+0xb4: return addr after 'bl schedule' @ 0xffffffc010325ccc
-#define SLIDE_TRACEFS_WORKER_CALLER_OFF 0x002a5cccULL
+#define SLIDE_TRACEFS_WORKER_CALLER_OFF 0x002a5c80ULL
 #define SLIDE_P0_OFFSET_CANDIDATES \
   0x000000ULL, 0x010000ULL, 0x020000ULL, 0x030000ULL, \
   0x040000ULL, 0x050000ULL, 0x060000ULL, 0x070000ULL, \
