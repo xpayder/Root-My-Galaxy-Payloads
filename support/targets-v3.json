@@ -2,22 +2,23 @@
   "schemaVersion": 3,
   "payloads": [
     {
-      "payloadId": "r9q2-G990B2XXSKIZH2",
-      "displayName": "Galaxy S21 FE 5G | Kernel 5.4.289",
+      "payloadId": "r9q2-G990B2XXSKIZH2-port",
+      "displayName": "Galaxy S21 FE 5G (SM-G990B2) | KIZH2 | Tracefs (Shizuku required)",
       "models": [
         "SM-G990B2"
       ],
       "kernelVersions": [
         "5.4.289"
       ],
+      "requiresShizuku": true,
       "exploit": {
-        "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2/cve-2026-43499-app.so",
-        "size": 136224,
-        "sha256": "5aff3449a8d1b58e0c7f4623bb98dc933b215a6d17d10e89ef178e48572a77cb"
+        "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2-port/cve-2026-43499-app.so",
+        "size": 135736,
+        "sha256": "19e326471a7d8984953ef425263219f9cdf2bde605c0883ee539341268d242bf"
       },
       "kernelsu": {
-        "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2/android13-5.4_kernelsu-G990B2XXSKIZH2-kdp.ko",
-        "size": 4544480,
+        "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2-port/cve-2026-43499-root",
+        "size": 27872,
         "sha256": "6f86765f405d985e132f6bb9eb43f4d2d34d171da490dc310e4ac880f69f0273"
       }
     },
@@ -428,45 +429,6 @@
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/kernelsu/ksud-e3q-S9280ZCS6DZF2-kdp",
         "size": 4879856
-      }
-    },
-    {
-      "payloadId": "r9q2-G990B2XXSKIZH2",
-      "displayName": "Galaxy S21 FE SM-G990B2 | Kernel 5.4.289 | configfs oracle",
-      "models": [
-        "SM-G990B2"
-      ],
-      "kernelVersions": [
-        "5.4.289"
-      ],
-      "requiresFreshP0Session": true,
-      "exploit": {
-        "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/artifacts/r9q2-G990B2XXSKIZH2/cve-2026-43499-app.so",
-        "size": 136224,
-        "sha256": "5aff3449a8d1b58e0c7f4623bb98dc933b215a6d17d10e89ef178e48572a77cb"
-      },
-      "kernelsu": {
-        "url": "https://raw.githubusercontent.com/xpayder/Root-My-Galaxy-Payloads/main/kernelsu/ksud-r9q2-G990B2XXSKIZH2-kdp",
-        "size": 0,
-        "sha256": "6f86765f405d985e132f6bb9eb43f4d2d34d171da490dc310e4ac880f69f0273"
-      }
-    },
-    {
-      "payloadId": "r9q2-G990B2XXSKIZH2-port",
-      "displayName": "SM-G990B2 (Galaxy S21 FE 5G) G990B2XXSKIZH2 - Port from PR#425 LIZH2",
-      "kernel": "5.4.289-qgki-32192773-abG990B2XXSKIZH2",
-      "fingerprint": "samsung/r9q2xeea/r9q:16/BP2A.250605.031.A3/G990B2XXSKIZH2:user/release-keys",
-      "requiresShizuku": true,
-      "notes": "Hardware-proven port from ghostlock PR#425 (LIZH2). Tracefs KASLR leak. All offsets verified against KIZH2 vmlinux.nm - binary-identical to LIZH2. Requires Shizuku for tracefs access.",
-      "exploit": {
-        "sha256": "19e326471a7d8984953ef425263219f9cdf2bde605c0883ee539341268d242bf",
-        "size": 135736,
-        "path": "artifacts/r9q2-G990B2XXSKIZH2-port/cve-2026-43499-app.so"
-      },
-      "kernelsu": {
-        "sha256": "6f86765f405d985e132f6bb9eb43f4d2d34d171da490dc310e4ac880f69f0273",
-        "size": 27872,
-        "path": "artifacts/r9q2-G990B2XXSKIZH2-port/cve-2026-43499-root"
       }
     }
   ]
