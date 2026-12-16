@@ -180,7 +180,7 @@
 #define S918_PAGE_SCAN_MAX 256
 #define S918_KSNITCH_HINT_COLLISIONS 2
 #define S918_KSNITCH_FULL_COLLISIONS 5
-#define S918_DMA32_SKIP_SLABS 4        /* SM8350: fewer DMA32 slabs to skip vs Exynos */
+#define S918_DMA32_SKIP_SLABS 0        /* SM8350 has no Exynos-style DMA32 zone; disable skip */
 #define S918_TRIGGER_SLABS 16          /* SM8350: lower trigger threshold */
 #define S918_SKB_SENDS 512             /* SM8350: needs more SKB sends for reliable page leak */
 #define S918_SKB_SNDBUF 16777216       /* 16 MB: larger send buffer for SM8350 */
