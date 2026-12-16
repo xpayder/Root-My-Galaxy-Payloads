@@ -1518,10 +1518,15 @@ int try_cfi_stage(void) {
 
   uint64_t original_fops = canon_addr(ASHMEM_FOPS);
   uintptr_t misc_fops_canon = canon_addr(ASHMEM_MISC_FOPS);
+  pr_info("CFI-PRE: writing fops=%016llx -> misc_fops=%016zx (fake_fops=%016zx)\n",
+          (unsigned long long)original_fops, misc_fops_canon,
+          (uintptr_t)fake_fops);
   pr_info("cfi restoring misc_fops canonical target=%016zx value=%016llx\n",
           misc_fops_canon, (unsigned long long)original_fops);
   cfi_restore_ret = configfs_write_once(
       fd, misc_fops_canon, &original_fops, sizeof(original_fops));
+  pr_info("CFI-POST: misc_fops write ret=%zd errno=%d\n",
+          cfi_restore_ret, errno);
   if (cfi_restore_ret != (ssize_t)sizeof(original_fops)) {
     cfi_last_step = 5;
     cfi_last_errno = errno;
@@ -1530,9 +1535,11 @@ int try_cfi_stage(void) {
   fops_after = original_fops;
 
   uint64_t null_owner = 0;
-  ssize_t owner =
-    configfs_write_once(fd, fake_fops, &null_owner, sizeof(null_owner));
+  ssize_t owner;
+  pr_info("CFI-PRE2: writing owner=0 -> fake_fops=%016zx\n", (uintptr_t)fake_fops);
+  owner = configfs_write_once(fd, fake_fops, &null_owner, sizeof(null_owner));
   cfi_owner_ret = owner;
+  pr_info("CFI-POST2: owner write ret=%zd errno=%d\n", owner, errno);
   SYSCHK(close(fd));
   if (owner == (ssize_t)sizeof(null_owner)) {
     cfi_last_step = 0;
