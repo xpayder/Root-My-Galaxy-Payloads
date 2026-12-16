@@ -22,7 +22,7 @@ static uint16_t slide_tracefs_get_event_id(void) {
 
   char path[128];
   snprintf(path, sizeof(path),
-           SLIDE_TRACEFS_ROOT "/events/sched/blocked_reason/id");
+           SLIDE_TRACEFS_ROOT "/events/sched/sched_blocked_reason/id");
   int fd = open(path, O_RDONLY | O_CLOEXEC);
   if (fd < 0) {
     pr_info("slide tracefs event id file unavailable errno=%d; using default %u\n",
